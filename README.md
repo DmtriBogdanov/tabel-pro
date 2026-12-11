@@ -24,26 +24,60 @@
 - TypeScript
 - CSS Modules
 - Lucide React
+- Prisma ORM 7
+- SQLite
 
 Планируемые технологии:
 
-- SQLite
-- Prisma ORM
 - Zod
 - date-fns
 - Recharts
 - ExcelJS
 - Vitest
 
-## Запуск проекта
+## Системные требования
 
-Установка зависимостей:
+- Node.js 24 LTS
+- npm
+- Git
+
+## Установка и запуск
+
+### 1. Установка зависимостей
 
 ```bash
-npm install
+npm ci
 ```
 
-Запуск сервера разработки:
+### 2. Настройка переменных окружения
+
+Создайте файл `.env` на основе `.env.example`.
+
+Для Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Строка подключения к базе данных:
+
+```dotenv
+DATABASE_URL="file:./prisma/tabel-pro.db"
+```
+
+### 3. Применение миграций
+
+```bash
+npm run db:deploy
+```
+
+### 4. Генерация Prisma Client
+
+```bash
+npm run db:generate
+```
+
+### 5. Запуск приложения
 
 ```bash
 npm run dev
@@ -53,12 +87,58 @@ npm run dev
 
 http://localhost:3000
 
+## Работа с базой данных
+
+| Команда | Описание |
+| --- | --- |
+| npm run db:generate | Генерация Prisma Client |
+| npm run db:validate | Проверка схемы Prisma |
+| npm run db:format | Форматирование схемы Prisma |
+| npm run db:migrate | Создание и применение миграций |
+| npm run db:deploy | Применение существующих миграций |
+| npm run db:studio | Запуск Prisma Studio |
+
+Prisma Studio доступна по адресу:
+
+http://localhost:5555
+
+## Проверка проекта
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Структура проекта
+
+- app/ — страницы и серверные маршруты.
+- components/ — React-компоненты.
+- constants/ — константы приложения.
+- generated/ — сгенерированный Prisma Client.
+- hooks/ — пользовательские React-хуки.
+- lib/ — бизнес-логика и вспомогательные функции.
+- prisma/ — схема и миграции базы данных.
+- public/ — статические ресурсы.
+- styles/ — глобальные стили и дизайн-токены.
+- tests/ — автоматические тесты.
+- types/ — типы TypeScript.
+
+## Безопасность
+
+Файлы базы данных SQLite, переменные окружения,
+резервные копии и сгенерированный Prisma Client
+не хранятся в Git-репозитории.
+
+На текущем этапе приложение предназначено для разработки
+и тестирования. Авторизация ещё не реализована.
+
 ## Статус проекта
 
 Проект находится в активной разработке.
 
 - [x] Подготовка проекта
-- [ ] Подключение базы данных
+- [x] Подключение базы данных
 - [ ] Проектирование базы данных
 - [ ] Общий интерфейс
 - [ ] Управление сотрудниками
