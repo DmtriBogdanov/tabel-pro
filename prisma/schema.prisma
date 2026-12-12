@@ -7,7 +7,425 @@ datasource db {
   provider = "sqlite"
 }
 
+// Типы рабочих графиков
+enum ScheduleType {
+  WEEKLY
+  CYCLIC
+}
+
+// Правила применения отсутствий по дням
+enum AbsenceDayRule {
+  CALENDAR_DAYS
+  WORKING_DAYS
+  CALENDAR_DAYS_EXCEPT_HOLIDAYS
+}
+
+// Правила учёта рабочих часов при отсутствии
+enum AbsenceTimeRule {
+  NO_WORK
+  MANUAL
+}
+
+// Типы дней производственного календаря
+enum CalendarDayType {
+  WORKDAY
+  WEEKEND
+  HOLIDAY
+  TRANSFERRED_WORKDAY
+  TRANSFERRED_DAY_OFF
+}
+
+// Статусы табеля
+enum TimesheetStatus {
+  OPEN
+  CLOSED
+}
+
+// Итоговые состояния календарного дня сотрудника
+enum TimesheetDayStatus {
+  WORK
+  DAY_OFF
+  HOLIDAY
+  ABSENCE
+  NO_WORK
+  NOT_EMPLOYED
+  NO_SCHEDULE
+}
+
+// Способы восстановления дней отпуска
+enum VacationAdjustmentType {
+  EXTEND
+  TRANSFER
+}
+
+// Подразделения организации
 model Department {
-  id   Int    @id @default(autoincrement())
-  name String @unique
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  employeeTerms EmployeeTerms[]
+}
+
+// Должности сотрудников
+model Position {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  employeeTerms EmployeeTerms[]
+}
+
+// Сотрудники организации
+model Employee {
+  id              Int     @id @default(autoincrement())
+  personnelNumber String  @unique
+  lastName        String
+  firstName       String
+  middleName      String?
+
+  hireDate      DateTime
+  dismissalDate DateTime?
+
+  phone String?
+  email String?
+  notes String?
+
+  isArchived Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  terms              EmployeeTerms[]
+  schedules          EmployeeSchedule[]
+  absences           Absence[]
+  timesheetOverrides TimesheetOverride[]
+  timesheetEntries   TimesheetEntry[]
+  vacationPlans      VacationPlan[]
+}
+
+// Шаблоны рабочих графиков
+model Schedule {
+  id                    Int          @id @default(autoincrement())
+  name                  String       @unique
+  description           String?
+  type                  ScheduleType
+  pattern               Json
+  useProductionCalendar Boolean      @default(false)
+  isActive              Boolean      @default(true)
+
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @default(now()) @updatedAt
+  employees EmployeeSchedule[]
+}
+
+// История назначения рабочих графиков сотрудникам
+model EmployeeSchedule {
+  id         Int @id @default(autoincrement())
+  employeeId Int
+  scheduleId Int
+
+  validFrom DateTime
+  validTo   DateTime?
+
+  cycleStartDate  DateTime?
+  cycleStartIndex Int       @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+
+  @@unique([employeeId, validFrom])
+  @@index([scheduleId])
+}
+
+// Справочник типов отсутствий
+model AbsenceType {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  code        String  @unique
+  description String?
+  color       String  @default("#64748B")
+
+  dayRule  AbsenceDayRule  @default(CALENDAR_DAYS)
+  timeRule AbsenceTimeRule @default(NO_WORK)
+
+  extendOnSickLeave   Boolean @default(false)
+  isPersonalSickLeave Boolean @default(false)
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  absences           Absence[]
+  timesheetOverrides TimesheetOverride[]
+  vacationPlans      VacationPlan[]
+}
+
+// Отсутствия сотрудников
+model Absence {
+  id             Int  @id @default(autoincrement())
+  employeeId     Int
+  absenceTypeId  Int
+  vacationPlanId Int?
+
+  startDate DateTime
+  endDate   DateTime
+
+  documentNumber String?
+  documentDate   DateTime?
+  notes          String?
+
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  employee     Employee      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  absenceType  AbsenceType   @relation(fields: [absenceTypeId], references: [id], onDelete: Restrict)
+  vacationPlan VacationPlan? @relation(fields: [vacationPlanId], references: [id], onDelete: Restrict)
+
+  sickLeaveAdjustments VacationAdjustment[]
+
+  @@index([employeeId, startDate, endDate])
+  @@index([startDate, endDate])
+  @@index([absenceTypeId])
+  @@index([vacationPlanId])
+}
+
+// Ручные корректировки табеля
+model TimesheetOverride {
+  id         Int      @id @default(autoincrement())
+  employeeId Int
+  date       DateTime
+
+  workMinutes            Int
+  nightMinutes           Int @default(0)
+  overtimeMinutes        Int @default(0)
+  holidayOrDayOffMinutes Int @default(0)
+
+  partialAbsenceTypeId  Int?
+  partialAbsenceMinutes Int?
+
+  reason String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  partialAbsenceType AbsenceType? @relation(fields: [partialAbsenceTypeId], references: [id], onDelete: Restrict)
+
+  @@unique([employeeId, date])
+  @@index([date])
+  @@index([partialAbsenceTypeId])
+}
+
+// Производственный календарь
+model CalendarDay {
+  id                Int             @id @default(autoincrement())
+  date              DateTime        @unique
+  type              CalendarDayType
+  name              String?
+  shorteningMinutes Int             @default(0)
+  transferDate      DateTime?
+  description       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+// Реквизиты и настройки организации
+model Organization {
+  id        Int     @id @default(1)
+  fullName  String
+  shortName String?
+
+  // Реквизиты
+  inn     String?
+  kpp     String?
+  okpo    String?
+  address String?
+  phone   String?
+  email   String?
+
+  // Ответственные лица
+  directorName                 String?
+  directorPosition             String?
+  timesheetResponsibleName     String?
+  timesheetResponsiblePosition String?
+
+  // Настройки рабочего времени
+  timeZone                      String @default("Europe/Moscow")
+  defaultWeeklyMinutes          Int    @default(2400)
+  defaultAccountingPeriodMonths Int?
+
+  // Настройки документов
+  timesheetTitle     String  @default("Табель учета рабочего времени")
+  exportUseShortName Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+// Табели учета рабочего времени
+model Timesheet {
+  id      Int             @id @default(autoincrement())
+  year    Int
+  month   Int
+  version Int             @default(1)
+  status  TimesheetStatus @default(OPEN)
+
+  documentNumber String?
+  documentDate   DateTime?
+
+  organizationSnapshot  Json?
+  summarySnapshot       Json?
+  snapshotSchemaVersion Int   @default(1)
+
+  revisionReason String?
+  closedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  entries TimesheetEntry[]
+
+  @@unique([year, month, version])
+  @@index([status])
+}
+
+// Зафиксированные ежедневные записи табеля
+model TimesheetEntry {
+  id          Int      @id @default(autoincrement())
+  timesheetId Int
+  employeeId  Int
+  date        DateTime
+
+  // Исторические данные сотрудника
+  employeeFullName     String
+  personnelNumber      String
+  departmentIdSnapshot Int?
+  departmentName       String?
+  positionIdSnapshot   Int?
+  positionName         String?
+  scheduleName         String?
+
+  // Итоговое состояние дня
+  dayStatus TimesheetDayStatus
+  marks     Json
+
+  // Рабочее время в минутах
+  plannedMinutes         Int?
+  workMinutes            Int?
+  nightMinutes           Int?
+  overtimeMinutes        Int?
+  holidayOrDayOffMinutes Int?
+
+  // Информация о ручной корректировке
+  isManualOverride Boolean @default(false)
+  overrideReason   String?
+
+  createdAt DateTime @default(now())
+
+  timesheet Timesheet @relation(fields: [timesheetId], references: [id], onDelete: Restrict)
+  employee  Employee  @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  @@unique([timesheetId, employeeId, date])
+  @@index([timesheetId, date])
+  @@index([employeeId, date])
+  @@index([timesheetId, departmentIdSnapshot])
+}
+
+// История трудовых условий сотрудников
+model EmployeeTerms {
+  id           Int  @id @default(autoincrement())
+  employeeId   Int
+  departmentId Int?
+  positionId   Int?
+
+  // Исторические наименования
+  departmentName String?
+  positionName   String?
+
+  // Период действия условий
+  validFrom DateTime
+  validTo   DateTime?
+
+  // Индивидуальная норма рабочего времени
+  weeklyMinutes Int
+
+  // Суммированный учет рабочего времени
+  accountingPeriodMonths    Int?
+  accountingPeriodStartDate DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  employee   Employee    @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  position   Position?   @relation(fields: [positionId], references: [id], onDelete: Restrict)
+
+  @@unique([employeeId, validFrom])
+  @@index([departmentId])
+  @@index([positionId])
+}
+
+// Первоначальные сведения об ежегодном отпуске
+model VacationPlan {
+  id            Int @id @default(autoincrement())
+  employeeId    Int
+  absenceTypeId Int
+
+  originalStartDate DateTime
+  originalEndDate   DateTime
+  originalDays      Int
+
+  documentNumber String?
+  documentDate   DateTime?
+
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  employee    Employee    @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  absenceType AbsenceType @relation(fields: [absenceTypeId], references: [id], onDelete: Restrict)
+
+  absences    Absence[]
+  adjustments VacationAdjustment[]
+
+  @@index([employeeId, originalStartDate])
+  @@index([absenceTypeId])
+}
+
+// Продление или перенос отпуска вследствие больничного
+model VacationAdjustment {
+  id             Int @id @default(autoincrement())
+  vacationPlanId Int
+  sickLeaveId    Int
+
+  type              VacationAdjustmentType
+  restoredDays      Int
+  transferStartDate DateTime?
+
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  vacationPlan VacationPlan @relation(fields: [vacationPlanId], references: [id], onDelete: Restrict)
+  sickLeave    Absence      @relation(fields: [sickLeaveId], references: [id], onDelete: Restrict)
+
+  @@unique([vacationPlanId, sickLeaveId])
+  @@index([sickLeaveId])
 }
