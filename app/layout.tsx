@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type {Metadata} from "next";
+import {Inter} from "next/font/google";
 import "./globals.css";
 import {ReactNode} from "react";
+import {ToastProvider} from "@/components/ui/Toast";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -10,8 +11,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Табель PRO",
-  description: "Система учёта рабочего времени сотрудников",
+  title: {
+    default: "Табель PRO",
+    template: "%s | Табель PRO",
+  },
+  description:
+    "Система учёта рабочего времени, управления сотрудниками, рабочими графиками и отсутствиями.",
 };
 
 export default function RootLayout({
@@ -21,7 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={inter.variable}>
-    <body>{children}</body>
+      <body>
+        <ToastProvider>
+          {children}
+        </ToastProvider>
+      </body>
     </html>
   );
 }

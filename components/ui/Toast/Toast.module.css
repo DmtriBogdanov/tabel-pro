@@ -1,0 +1,217 @@
+
+/* Область уведомлений */
+
+.viewport {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: min(400px, calc(100% - 48px));
+
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+
+  margin: 0;
+  padding: 4px;
+
+  box-sizing: border-box;
+
+  list-style: none;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Отдельное уведомление */
+
+.toast {
+  --toast-color: #1e40af;
+  --toast-icon-bg: #dbeafe;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  border: 1px solid var(--layout-border);
+  border-radius: var(--layout-radius);
+
+  box-sizing: border-box;
+
+  color: var(--layout-text);
+  background-color: var(--layout-surface);
+
+  box-shadow:
+    0 8px 24px rgb(15 23 42 / 10%);
+
+  animation: toast-in 200ms ease-out both;
+}
+
+/* Цветовые варианты */
+
+.toast[data-variant="success"] {
+  --toast-color: #166534;
+  --toast-icon-bg: #dcfce7;
+}
+
+.toast[data-variant="error"] {
+  --toast-color: #991b1b;
+  --toast-icon-bg: #fee2e2;
+}
+
+.toast[data-variant="warning"] {
+  --toast-color: #92400e;
+  --toast-icon-bg: #fef3c7;
+}
+
+.toast[data-variant="info"] {
+  --toast-color: #1e40af;
+  --toast-icon-bg: #dbeafe;
+}
+
+/* Иконка */
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 8px;
+
+  color: var(--toast-color);
+  background-color: var(--toast-icon-bg);
+}
+
+/* Текстовая часть */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding-block: 2px;
+}
+
+.title {
+  margin: 0;
+
+  color: var(--layout-text);
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+
+  color: var(--layout-text-secondary);
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* Кнопка закрытия */
+
+.closeButton {
+  flex-shrink: 0;
+}
+
+/* Скрытые области для экранного чтения */
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  border: 0;
+}
+
+/* Анимация появления */
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 767px) {
+  .viewport {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+
+    width: calc(100% - 24px);
+
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+
+    gap: 8px;
+  }
+
+  .toast {
+    gap: 10px;
+
+    padding: 12px;
+  }
+
+  .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .title {
+    font-size: 13px;
+  }
+
+  .description {
+    font-size: 12px;
+  }
+}
+
+/* Уменьшение движения */
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

@@ -1,0 +1,243 @@
+
+/* Общая оболочка поля */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Подпись */
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+
+  color: var(--layout-text);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.required {
+  color: #b91c1c;
+}
+
+/* Общие стили элементов управления */
+
+.control {
+  --field-border: #64748b;
+  --field-height: 44px;
+  --field-radius: 8px;
+  --field-padding: 12px;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: var(--field-height);
+
+  padding: 10px var(--field-padding);
+
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+
+  box-sizing: border-box;
+
+  color: var(--layout-text);
+  background-color: var(--layout-surface);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  transition:
+    border-color var(--layout-transition),
+    background-color var(--layout-transition);
+}
+
+.control::placeholder {
+  color: var(--layout-text-secondary);
+  opacity: 1;
+}
+
+/* Input */
+
+.inputWrapper {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.input {
+  min-inline-size: 0;
+}
+
+.input[data-has-icon="true"] {
+  padding-inline-start: 40px;
+}
+
+.inputIcon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+
+  color: var(--layout-text-secondary);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.inputIcon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Select */
+
+.selectWrapper {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.select {
+  appearance: none;
+
+  padding-inline-end: 40px;
+
+  text-overflow: ellipsis;
+
+  cursor: pointer;
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  color: var(--layout-text-secondary);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+/* Textarea */
+
+.textarea {
+  min-height: 96px;
+
+  resize: vertical;
+}
+
+/* Наведение */
+
+@media (hover: hover) {
+  .control:not(:disabled):hover {
+    border-color: #64748b;
+  }
+}
+
+/* Фокус */
+
+.control:focus {
+  border-color: var(--layout-accent);
+
+  outline: 2px solid var(--layout-accent);
+  outline-offset: 1px;
+}
+
+/* Ошибка */
+
+.control[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.control[aria-invalid="true"]:focus {
+  outline-color: #b91c1c;
+}
+
+@media (hover: hover) {
+  .control[aria-invalid="true"]:not(:disabled):hover {
+    border-color: #b91c1c;
+  }
+}
+
+/* Недоступное состояние */
+
+.control:disabled {
+  color: var(--layout-text-secondary);
+  background-color: #f1f5f9;
+
+  border-color: var(--layout-border);
+
+  cursor: not-allowed;
+}
+
+.control:disabled::placeholder {
+  color: var(--layout-text-secondary);
+}
+
+/* Только для чтения */
+
+.input[readonly]:not(:disabled),
+.textarea[readonly]:not(:disabled) {
+  background-color: #f8fafc;
+}
+
+/* Подсказка и сообщение об ошибке */
+
+.hint,
+.error {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--layout-text-secondary);
+}
+
+.error {
+  color: #b91c1c;
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 767px) {
+  .control {
+    font-size: 16px;
+  }
+}
+
+/* Уменьшение движения */
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

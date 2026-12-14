@@ -1,0 +1,107 @@
+
+.badge {
+  --badge-bg: #f1f5f9;
+  --badge-color: #475569;
+
+  --badge-height: 26px;
+  --badge-padding-x: 10px;
+  --badge-font-size: 12px;
+  --badge-dot-size: 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--badge-height);
+
+  padding: 3px var(--badge-padding-x);
+
+  border-radius: 999px;
+
+  box-sizing: border-box;
+
+  color: var(--badge-color);
+  background-color: var(--badge-bg);
+
+  font-size: var(--badge-font-size);
+  font-weight: 500;
+  line-height: 1.4;
+
+  vertical-align: middle;
+}
+
+/* Цветовые варианты */
+
+.badge[data-variant="neutral"] {
+  --badge-bg: #f1f5f9;
+  --badge-color: #475569;
+}
+
+.badge[data-variant="primary"] {
+  --badge-bg: #eef2ff;
+  --badge-color: #4338ca;
+}
+
+.badge[data-variant="success"] {
+  --badge-bg: #dcfce7;
+  --badge-color: #166534;
+}
+
+.badge[data-variant="warning"] {
+  --badge-bg: #fef3c7;
+  --badge-color: #92400e;
+}
+
+.badge[data-variant="danger"] {
+  --badge-bg: #fee2e2;
+  --badge-color: #991b1b;
+}
+
+.badge[data-variant="info"] {
+  --badge-bg: #dbeafe;
+  --badge-color: #1e40af;
+}
+
+/* Размеры */
+
+.badge[data-size="sm"] {
+  --badge-height: 22px;
+  --badge-padding-x: 8px;
+  --badge-font-size: 11px;
+  --badge-dot-size: 5px;
+
+  gap: 4px;
+  padding-block: 2px;
+}
+
+.badge[data-size="md"] {
+  --badge-height: 26px;
+  --badge-padding-x: 10px;
+  --badge-font-size: 12px;
+  --badge-dot-size: 6px;
+}
+
+/* Цветная точка */
+
+.dot {
+  flex-shrink: 0;
+
+  width: var(--badge-dot-size);
+  height: var(--badge-dot-size);
+
+  border-radius: 50%;
+
+  background-color: currentColor;
+}
+
+/* Содержимое */
+
+.label {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,145 @@
+
+.emptyState {
+  --empty-padding: 48px;
+  --empty-gap: 16px;
+  --empty-icon-size: 56px;
+  --empty-svg-size: 26px;
+  --empty-title-size: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--empty-gap);
+
+  width: 100%;
+  min-width: 0;
+
+  padding: var(--empty-padding) 24px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+}
+
+/* Размеры */
+
+.emptyState[data-size="sm"] {
+  --empty-padding: 24px;
+  --empty-gap: 12px;
+  --empty-icon-size: 40px;
+  --empty-svg-size: 20px;
+  --empty-title-size: 15px;
+}
+
+.emptyState[data-size="md"] {
+  --empty-padding: 48px;
+  --empty-icon-size: 56px;
+}
+
+.emptyState[data-size="lg"] {
+  --empty-padding: 64px;
+  --empty-icon-size: 72px;
+  --empty-svg-size: 32px;
+  --empty-title-size: 20px;
+}
+
+/* Иконка */
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: var(--empty-icon-size);
+  height: var(--empty-icon-size);
+
+  border-radius: 50%;
+
+  color: var(--layout-accent);
+  background-color: var(--layout-accent-light);
+}
+
+.icon svg {
+  width: var(--empty-svg-size);
+  height: var(--empty-svg-size);
+
+  stroke-width: 1.7;
+}
+
+/* Текстовая часть */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+
+  color: var(--layout-text);
+
+  font-size: var(--empty-title-size);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+
+  color: var(--layout-text-secondary);
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* Область действий */
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  min-width: 0;
+  max-width: 100%;
+
+  margin-top: 4px;
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 767px) {
+  .emptyState {
+    padding-inline: 12px;
+  }
+
+  .emptyState[data-size="md"] {
+    --empty-padding: 32px;
+  }
+
+  .emptyState[data-size="lg"] {
+    --empty-padding: 40px;
+    --empty-icon-size: 56px;
+    --empty-svg-size: 26px;
+    --empty-title-size: 18px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,224 @@
+
+.button {
+  /* Локальные настройки оформления */
+
+  --button-bg: var(--layout-accent);
+  --button-bg-hover: var(--layout-accent-hover);
+  --button-color: #ffffff;
+  --button-border: transparent;
+  --button-border-hover: transparent;
+
+  --button-height: 44px;
+  --button-padding: 16px;
+  --button-font-size: 14px;
+  --button-icon-size: 18px;
+  --button-gap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+
+  min-width: 0;
+  min-height: var(--button-height);
+
+  padding: 8px var(--button-padding);
+
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+
+  box-sizing: border-box;
+
+  color: var(--button-color);
+  background-color: var(--button-bg);
+
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+
+  vertical-align: middle;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--layout-transition),
+    border-color var(--layout-transition),
+    color var(--layout-transition),
+    opacity var(--layout-transition);
+}
+
+/* Варианты оформления */
+
+.button[data-variant="primary"] {
+  --button-bg: var(--layout-accent);
+  --button-bg-hover: var(--layout-accent-hover);
+  --button-color: #ffffff;
+}
+
+.button[data-variant="secondary"] {
+  --button-bg: #f1f5f9;
+  --button-bg-hover: #e2e8f0;
+  --button-color: #334155;
+}
+
+.button[data-variant="outline"] {
+  --button-bg: transparent;
+  --button-bg-hover: #f8fafc;
+  --button-color: #334155;
+  --button-border: #cbd5e1;
+  --button-border-hover: #94a3b8;
+}
+
+.button[data-variant="danger"] {
+  --button-bg: #dc2626;
+  --button-bg-hover: #b91c1c;
+  --button-color: #ffffff;
+}
+
+.button[data-variant="ghost"] {
+  --button-bg: transparent;
+  --button-bg-hover: #f1f5f9;
+  --button-color: #64748b;
+}
+
+/* Размеры */
+
+.button[data-size="sm"] {
+  --button-height: 36px;
+  --button-padding: 12px;
+  --button-font-size: 13px;
+  --button-icon-size: 16px;
+  --button-gap: 6px;
+
+  padding-block: 6px;
+}
+
+.button[data-size="md"] {
+  --button-height: 44px;
+  --button-padding: 16px;
+  --button-font-size: 14px;
+  --button-icon-size: 18px;
+  --button-gap: 8px;
+}
+
+.button[data-size="lg"] {
+  --button-height: 48px;
+  --button-padding: 20px;
+  --button-font-size: 15px;
+  --button-icon-size: 20px;
+  --button-gap: 10px;
+}
+
+/* Содержимое */
+
+.label {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+
+  pointer-events: none;
+}
+
+.icon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Кнопка на всю ширину */
+
+.button[data-full-width="true"] {
+  width: 100%;
+}
+
+/* Квадратная кнопка с иконкой */
+
+.button[data-icon-only="true"] {
+  flex-shrink: 0;
+
+  width: var(--button-height);
+  height: var(--button-height);
+
+  padding: 0;
+}
+
+/* Наведение */
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    background-color: var(--button-bg-hover);
+    border-color: var(--button-border-hover);
+  }
+}
+
+/* Нажатие */
+
+.button:not(:disabled):active {
+  background-color: var(--button-bg-hover);
+  border-color: var(--button-border-hover);
+}
+
+/* Навигация с клавиатуры */
+
+.button:focus-visible {
+  outline: 2px solid var(--layout-accent);
+  outline-offset: 3px;
+}
+
+/* Недоступное состояние */
+
+.button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* Состояние загрузки */
+
+.button[data-loading="true"] {
+  opacity: 0.8;
+
+  cursor: progress;
+}
+
+.spinner {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Уменьшение движения */
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}

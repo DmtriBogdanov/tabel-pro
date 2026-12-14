@@ -134,4 +134,28 @@
   --icon-size-2xl: 32px;
 
   --icon-stroke-width: 1.75;
+
+  --layout-sidebar-width: 260px;
+  --layout-header-height: 64px;
+  --layout-content-padding: 32px;
+
+  --layout-background: #f5f6fa;
+  --layout-surface: #ffffff;
+  --layout-border: #e2e8f0;
+
+  --layout-sidebar-background: #182133;
+  --layout-sidebar-text: #b5c0d2;
+  --layout-sidebar-text-active: #ffffff;
+  --layout-sidebar-active: #383d65;
+  --layout-sidebar-border: #334155;
+
+  --layout-accent: #4f46e5;
+  --layout-accent-hover: #4338ca;
+  --layout-accent-light: #eef2ff;
+
+  --layout-text: #172033;
+  --layout-text-secondary: #475569;
+
+  --layout-radius: 12px;
+  --layout-transition: 180ms ease;
 }

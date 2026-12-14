@@ -130,3 +130,15 @@ th {
   color: var(--color-primary-active);
   background-color: var(--color-primary-light);
 }
+
+/* Блокировка фоновой прокрутки при открытом Modal */
+
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top:
+    calc(var(--layout-header-height) + 16px);
+}
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}

@@ -1,0 +1,277 @@
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 24px 16px 16px;
+}
+
+/* Логотип */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 40px;
+  padding-inline: 8px;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  color: #ffffff;
+  background-color: var(--layout-accent);
+}
+
+.brandContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.brandTitle {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+
+  color: var(--layout-sidebar-text-active);
+}
+
+.brandDescription {
+  font-size: 10px;
+  line-height: 1.5;
+
+  color: var(--layout-sidebar-text);
+}
+
+/* Навигация */
+
+.navigation {
+  flex: 1;
+}
+
+.navigationTitle {
+  margin: 0 0 12px;
+  padding-inline: 12px;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+
+  color: var(--layout-sidebar-text);
+}
+
+.navigationList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.navigationLink {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 44px;
+
+  padding: 10px 14px 10px 12px;
+
+  border-radius: 8px;
+
+  color: var(--layout-sidebar-text);
+  background-color: transparent;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+
+  transition:
+    background-color var(--layout-transition),
+    color var(--layout-transition);
+}
+
+.navigationIcon {
+  flex-shrink: 0;
+}
+
+.navigationLabel {
+  min-width: 0;
+}
+
+/* Наведение */
+
+@media (hover: hover) {
+  .navigationLink:hover {
+    color: var(--layout-sidebar-text-active);
+    background-color: rgb(255 255 255 / 5%);
+  }
+}
+
+/* Активная ссылка */
+
+.navigationLink[data-active="true"] {
+  color: var(--layout-sidebar-text-active);
+  background-color: var(--layout-sidebar-active);
+}
+
+.navigationLink[data-active="true"] .navigationIcon {
+  color: #c7d2fe;
+}
+
+.navigationLink[data-active="true"]::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+
+  width: 3px;
+  height: 20px;
+
+  border-radius: 3px 0 0 3px;
+
+  background-color: #a5b4fc;
+
+  transform: translateY(-50%);
+
+  content: "";
+}
+
+/* Нижняя часть */
+
+.footer {
+  margin-top: 24px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--layout-sidebar-border);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 4px 8px;
+}
+
+.profileAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  color: #e0e7ff;
+  background-color: #39465e;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profileContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.profileName {
+  color: var(--layout-sidebar-text-active);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.profileRole {
+  color: var(--layout-sidebar-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Навигация с клавиатуры */
+
+.brand:focus-visible,
+.navigationLink:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* Планшеты */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    padding-inline: 4px;
+  }
+
+  .brandIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brandTitle {
+    font-size: 17px;
+  }
+
+  .brandDescription {
+    font-size: 9px;
+  }
+
+  .navigationLink {
+    gap: 10px;
+
+    font-size: 13px;
+  }
+
+  .profile {
+    gap: 10px;
+    padding-inline: 4px;
+  }
+}
+
+/* Уменьшение анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+  .navigationLink {
+    transition: none;
+  }
+}
